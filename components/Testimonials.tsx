@@ -13,6 +13,27 @@ import {
 
 import type { Locale } from "@/lib/translations";
 
+const reviews = [
+  {
+    name: "Ayşe K.",
+    city: "Kadıköy",
+    text:
+      "Annem için evde hemşire hizmeti aldık. Çok ilgili ve profesyonel bir ekipti. Hijyen konusunda da gerçekten çok titizlerdi.",
+  },
+  {
+    name: "Mehmet T.",
+    city: "Beşiktaş",
+    text:
+      "Evde serum hizmetini aynı gün organize ettiler. Dakik, güler yüzlü ve güven veren bir ekip.",
+  },
+  {
+    name: "Fatma Y.",
+    city: "Bakırköy",
+    text:
+      "Babamın pansuman sürecini haftalarca takip ettiler. Her gelişlerinde aynı özeni gösterdiler.",
+  },
+];
+
 const content = {
   tr: {
     badge: "Neden MEDİSU?",
@@ -281,6 +302,19 @@ export default function Testimonials() {
             );
           })}
         </div>
+        <section aria-labelledby="patient-reviews" className="mt-16">
+          <h2 id="patient-reviews" className="text-center text-3xl font-extrabold text-slate-900">
+            {{ tr: "Hasta Yorumları", en: "Patient Reviews", ar: "آراء المرضى", ru: "Отзывы пациентов" }[locale]}
+          </h2>
+          <div className="mt-8 grid gap-5 lg:grid-cols-3">
+            {reviews.map((review) => (
+              <figure key={review.name} lang="tr" dir="ltr" className="rounded-3xl border border-slate-200 bg-white p-6">
+                <blockquote className="leading-7 text-slate-700">“{review.text}”</blockquote>
+                <figcaption className="mt-4 font-semibold text-sky-800">{review.name} · {review.city}</figcaption>
+              </figure>
+            ))}
+          </div>
+        </section>
       </div>
     </section>
   );
