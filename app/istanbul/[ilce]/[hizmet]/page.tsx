@@ -1,3 +1,4 @@
+import HomeLink from "@/components/HomeLink";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Header from "@/components/Header";
@@ -161,6 +162,7 @@ export default async function DistrictServicePage({
 
 
       <main className="bg-white">
+        <HomeLink />
 
         <section className="bg-gradient-to-br from-cyan-50 via-white to-slate-50">
 

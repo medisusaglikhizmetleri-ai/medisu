@@ -7,8 +7,8 @@ export default function robots(): MetadataRoute.Robots {
       allow: "/",
     },
 
-    sitemap: "https://medisusaglik.com/sitemap.xml",
+    sitemap: "https://www.medisusaglik.com/sitemap.xml",
 
-    host: "https://medisusaglik.com",
+    host: "https://www.medisusaglik.com",
   };
 }

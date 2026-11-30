@@ -1,3 +1,4 @@
+import HomeLink from "@/components/HomeLink";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -66,6 +67,7 @@ export default function TodavitPage() {
       <Header />
 
       <main className="overflow-hidden bg-white">
+        <HomeLink />
 
         {/* HERO */}
         <section className="relative overflow-hidden bg-gradient-to-br from-slate-50 via-white to-cyan-50">

@@ -1,3 +1,4 @@
+import HomeLink from "@/components/HomeLink";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -12,6 +13,7 @@ export const metadata: Metadata = {
 export default function EvdeYaraBakimiPage() {
   return (
     <main className="min-h-screen bg-white">
+      <HomeLink />
       <section className="mx-auto max-w-5xl px-6 py-16 sm:py-20 lg:py-24">
         <span className="inline-flex rounded-full bg-cyan-100 px-4 py-2 text-sm font-semibold text-cyan-700">
           İstanbul Evde Sağlık Hizmeti

@@ -65,10 +65,6 @@ export const metadata: Metadata = {
   creator: "MEDİSU",
   publisher: "MEDİSU",
 
-  alternates: {
-    canonical: "https://www.medisusaglik.com/",
-  },
-
   verification: {
     google: "eS9mLJpSNct92KHjaGmrfPBHLYyAOytkP43j2WbxhE",
   },
@@ -111,12 +107,6 @@ export const metadata: Metadata = {
     description:
       "İstanbul genelinde profesyonel evde hemşire, serum, kan alma, pansuman ve bakım hizmetleri.",
     images: ["/images/hero.png"],
-  },
-
-  icons: {
-    icon: "/favicon.ico",
-    shortcut: "/favicon.ico",
-    apple: "/favicon.ico",
   },
 
   manifest: "/manifest.webmanifest",
