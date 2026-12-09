@@ -1,9 +1,9 @@
+
 import type { Metadata } from "next";
 import { Poppins, Inter } from "next/font/google";
 import { GoogleAnalytics } from "@next/third-parties/google";
 import Script from "next/script";
 
-import JsonLd from "@/components/JsonLd";
 import OrganizationSchema from "@/components/OrganizationSchema";
 
 import "./globals.css";
@@ -25,45 +25,46 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://www.medisusaglik.com"),
 
   title: {
-    default:
-      "İstanbul Evde Sağlık Hizmetleri | Evde Hemşire & Serum | MEDİSU",
+    default: "MEDİSU Evde Sağlık Hizmetleri | İstanbul",
     template: "%s | MEDİSU",
   },
 
   description:
-    "İstanbul genelinde evde hemşire, evde serum, kan alma, pansuman, enjeksiyon, sonda değişimi, yara bakımı, yaşlı ve hasta bakımı hizmetleri. MEDİSU Evde Sağlık Hizmetleri.",
+    "MEDİSU Evde Sağlık Hizmetleri. İstanbul genelinde, özellikle Şişli, Beşiktaş, Kağıthane ve Beyoğlu bölgelerinde evde hemşirelik, kan alma, pansuman ve bakım hizmetleri.",
+
+  applicationName: "MEDİSU",
 
   keywords: [
+    "MEDİSU",
+    "MEDISU",
+    "MEDİSU Evde Sağlık Hizmetleri",
     "evde sağlık hizmeti",
     "İstanbul evde sağlık",
+    "Şişli evde sağlık",
+    "Beşiktaş evde sağlık",
+    "Kağıthane evde sağlık",
+    "Beyoğlu evde sağlık",
     "evde hemşire",
     "İstanbul evde hemşire",
     "evde serum",
-    "İstanbul evde serum",
     "evde kan alma",
     "evde pansuman",
     "evde enjeksiyon",
     "evde yara bakımı",
     "evde sonda değişimi",
-    "evde idrar tahlili",
     "evde yaşlı bakımı",
     "evde hasta bakımı",
-    "glutatyon uygulaması",
-    "NAD+ uygulaması",
-    "Pascorbin uygulaması",
-    "Todavit multivitamin",
-    "TAD 600 uygulaması",
-    "MEDİSU",
   ],
 
   authors: [
     {
       name: "MEDİSU Evde Sağlık Hizmetleri",
+      url: "https://www.medisusaglik.com/",
     },
   ],
 
   creator: "MEDİSU",
-  publisher: "MEDİSU",
+  publisher: "MEDİSU Evde Sağlık Hizmetleri",
 
   verification: {
     google: "eS9mLJpSNct92KHjaGmrfPBHLYyAOytkP43j2WbxhE",
@@ -82,12 +83,10 @@ export const metadata: Metadata = {
   },
 
   openGraph: {
-    title:
-      "İstanbul Evde Sağlık Hizmetleri | Evde Hemşire & Serum | MEDİSU",
+    title: "MEDİSU Evde Sağlık Hizmetleri | İstanbul",
     description:
-      "İstanbul genelinde evde hemşire, serum, kan alma, pansuman, enjeksiyon, sonda değişimi, yara bakımı, yaşlı ve hasta bakımı hizmetleri.",
-    url: "https://www.medisusaglik.com/",
-    siteName: "MEDİSU Evde Sağlık Hizmetleri",
+      "İstanbul genelinde evde sağlık, hemşirelik ve bakım hizmetleri.",
+    siteName: "MEDİSU",
     locale: "tr_TR",
     type: "website",
     images: [
@@ -95,17 +94,16 @@ export const metadata: Metadata = {
         url: "/images/hero.png",
         width: 1200,
         height: 630,
-        alt: "MEDİSU İstanbul Evde Sağlık Hizmetleri",
+        alt: "MEDİSU Evde Sağlık Hizmetleri",
       },
     ],
   },
 
   twitter: {
     card: "summary_large_image",
-    title:
-      "İstanbul Evde Sağlık Hizmetleri | Evde Hemşire & Serum | MEDİSU",
+    title: "MEDİSU Evde Sağlık Hizmetleri | İstanbul",
     description:
-      "İstanbul genelinde profesyonel evde hemşire, serum, kan alma, pansuman ve bakım hizmetleri.",
+      "İstanbul genelinde evde sağlık, hemşirelik ve bakım hizmetleri.",
     images: ["/images/hero.png"],
   },
 
@@ -123,7 +121,7 @@ export default function RootLayout({
       className={`${poppins.variable} ${inter.variable}`}
     >
       <body className="bg-white text-slate-900 antialiased">
-        <JsonLd />
+
         <OrganizationSchema />
 
         {children}
@@ -146,9 +144,9 @@ export default function RootLayout({
             })(window, document, "clarity", "script", "xnbjauwpeg");
           `}
         </Script>
+
       </body>
     </html>
   );
 }
-
 
