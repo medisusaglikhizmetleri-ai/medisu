@@ -1,91 +1,54 @@
+
 export default function OrganizationSchema() {
   const schema = {
     "@context": "https://schema.org",
-    "@type": "MedicalBusiness",
-    "@id": "https://medisusaglik.com/#organization",
+    "@type": "Organization",
+    "@id": "https://www.medisusaglik.com/#organization",
 
-    name: "MEDİSU Evde Bakım ve Sağlık Hizmetleri",
+    name: "MEDİSU Evde Sağlık Hizmetleri",
 
-    url: "https://medisusaglik.com",
+    alternateName: [
+      "MEDİSU",
+      "MEDISU",
+    ],
 
-    logo: "https://medisusaglik.com/logo.png",
+    url: "https://www.medisusaglik.com/",
 
-    image: "https://medisusaglik.com/images/hero.png",
+    logo: {
+      "@type": "ImageObject",
+      url: "https://www.medisusaglik.com/logo.png",
+    },
+
+    image: "https://www.medisusaglik.com/images/hero.png",
 
     telephone: "+905428939646",
 
     email: "medisu.saglikhizmetleri@gmail.com",
 
-    priceRange: "₺₺",
+    description:
+      "MEDİSU Evde Sağlık Hizmetleri. İstanbul genelinde evde sağlık, hemşirelik ve bakım hizmetleri.",
 
     areaServed: {
       "@type": "City",
       name: "İstanbul",
+      containedInPlace: {
+        "@type": "Country",
+        name: "Türkiye",
+      },
     },
 
-    address: {
-      "@type": "PostalAddress",
-      addressLocality: "İstanbul",
-      addressCountry: "TR",
+    contactPoint: {
+      "@type": "ContactPoint",
+      telephone: "+905428939646",
+      contactType: "customer service",
+      areaServed: "TR",
+      availableLanguage: ["tr"],
     },
-
-    openingHours: "Mo-Su 00:00-23:59",
-
-    availableLanguage: ["Türkçe"],
-
-    sameAs: [
-      "https://www.facebook.com/",
-      "https://www.instagram.com/",
-    ],
-
-    makesOffer: [
-      {
-        "@type": "Offer",
-        itemOffered: {
-          "@type": "MedicalTherapy",
-          name: "Evde Hemşire Hizmeti",
-        },
-      },
-      {
-        "@type": "Offer",
-        itemOffered: {
-          "@type": "MedicalTherapy",
-          name: "Evde Serum Hizmeti",
-        },
-      },
-      {
-        "@type": "Offer",
-        itemOffered: {
-          "@type": "MedicalTherapy",
-          name: "Evde Pansuman Hizmeti",
-        },
-      },
-      {
-        "@type": "Offer",
-        itemOffered: {
-          "@type": "MedicalTherapy",
-          name: "Evde Kan Alma Hizmeti",
-        },
-      },
-      {
-        "@type": "Offer",
-        itemOffered: {
-          "@type": "MedicalTherapy",
-          name: "Evde Yaşlı Bakımı",
-        },
-      },
-      {
-        "@type": "Offer",
-        itemOffered: {
-          "@type": "MedicalTherapy",
-          name: "Evde Hasta Bakımı",
-        },
-      },
-    ],
   };
 
   return (
     <script
+      id="medisu-organization-schema"
       type="application/ld+json"
       dangerouslySetInnerHTML={{
         __html: JSON.stringify(schema),
@@ -93,3 +56,5 @@ export default function OrganizationSchema() {
     />
   );
 }
+
+
