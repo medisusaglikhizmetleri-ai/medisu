@@ -1,4 +1,4 @@
-              ? "max-h-[850px] border-t border-slate-200"
+? "max-h-[850px] border-t border-slate-200"
               : "max-h-0"
           }`}
         >
