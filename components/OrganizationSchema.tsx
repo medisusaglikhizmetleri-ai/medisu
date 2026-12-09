@@ -25,6 +25,11 @@ export default function OrganizationSchema() {
     description:
       "MEDİSU Evde Sağlık Hizmetleri. İstanbul genelinde evde sağlık, hemşirelik ve bakım hizmetleri.",
 
+    sameAs: [
+      "https://maps.app.goo.gl/YNXK9GyFkX12doW7A",
+      "https://www.instagram.com/medisu_istanbulevdesaglik/",
+    ],
+
     areaServed: {
       "@type": "City",
       name: "İstanbul",
@@ -53,4 +58,3 @@ export default function OrganizationSchema() {
     />
   );
 }
-
