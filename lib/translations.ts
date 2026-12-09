@@ -1,3 +1,4 @@
+
 export type Locale = "tr" | "en" | "ar" | "ru";
 
 export const locales: Locale[] = ["tr", "en", "ar", "ru"];
@@ -15,7 +16,7 @@ export const translations = {
     },
 
     header: {
-      healthStandard: "Sağlık Bakanlığı Standartlarına Uygun Hizmet",
+      healthStandard: "Evde Sağlık ve Bakım Hizmetleri",
       satisfaction: "Hasta Memnuniyeti Odaklı",
       support: "7/24 Destek",
       assurance: "MEDİSU Güvencesi",
@@ -30,10 +31,10 @@ export const translations = {
 
     hero: {
       badge: "İstanbul Geneli Evde Sağlık Hizmetleri",
-      title1: "Sağlığınız",
-      title2: "Evinizin Konforunda",
+      title1: "MEDİSU",
+      title2: "Evde Sağlık Hizmetleri",
       description:
-        "Profesyonel sağlık ekibimizle evde hemşirelik, serum, pansuman, kan alma ve bakım hizmetleri.",
+        "Sağlığınız evinizin konforunda. İstanbul genelinde, özellikle Şişli, Beşiktaş, Kağıthane ve Beyoğlu bölgelerinde evde hemşirelik, serum, pansuman, kan alma ve bakım hizmetleri.",
       call: "Hemen Ara",
       whatsapp: "WhatsApp",
     },
@@ -51,7 +52,7 @@ export const translations = {
     },
 
     header: {
-      healthStandard: "Healthcare Services in Accordance with Ministry Standards",
+      healthStandard: "Home Healthcare and Care Services",
       satisfaction: "Focused on Patient Satisfaction",
       support: "24/7 Support",
       assurance: "MEDİSU Assurance",
@@ -66,10 +67,10 @@ export const translations = {
 
     hero: {
       badge: "Home Healthcare Services Across Istanbul",
-      title1: "Your Health",
-      title2: "In the Comfort of Your Home",
+      title1: "MEDİSU",
+      title2: "Home Healthcare Services",
       description:
-        "Professional home healthcare including nursing, IV therapy, wound care, blood collection and patient care.",
+        "Your health in the comfort of your home. Home healthcare services across Istanbul, including nursing, IV therapy, wound care, blood collection and patient care.",
       call: "Call Now",
       whatsapp: "WhatsApp",
     },
@@ -87,7 +88,7 @@ export const translations = {
     },
 
     header: {
-      healthStandard: "خدمات صحية وفق معايير وزارة الصحة",
+      healthStandard: "خدمات الرعاية الصحية المنزلية",
       satisfaction: "نهتم برضا المرضى",
       support: "دعم على مدار الساعة",
       assurance: "ضمان MEDİSU",
@@ -102,10 +103,10 @@ export const translations = {
 
     hero: {
       badge: "خدمات الرعاية الصحية المنزلية في جميع أنحاء إسطنبول",
-      title1: "صحتك",
-      title2: "في راحة منزلك",
+      title1: "MEDİSU",
+      title2: "خدمات الرعاية الصحية المنزلية",
       description:
-        "نقدم خدمات الرعاية الصحية المنزلية المهنية بما في ذلك التمريض والعلاج الوريدي والعناية بالجروح وسحب الدم ورعاية المرضى.",
+        "صحتك في راحة منزلك. نقدم خدمات التمريض المنزلي والعلاج الوريدي والعناية بالجروح وسحب الدم ورعاية المرضى في إسطنبول.",
       call: "اتصل الآن",
       whatsapp: "واتساب",
     },
@@ -123,7 +124,7 @@ export const translations = {
     },
 
     header: {
-      healthStandard: "Медицинские услуги в соответствии со стандартами Минздрава",
+      healthStandard: "Медицинские услуги и уход на дому",
       satisfaction: "Забота об удовлетворенности пациентов",
       support: "Поддержка 24/7",
       assurance: "Гарантия MEDİSU",
@@ -138,10 +139,10 @@ export const translations = {
 
     hero: {
       badge: "Медицинские услуги на дому по всему Стамбулу",
-      title1: "Ваше здоровье",
-      title2: "В комфорте вашего дома",
+      title1: "MEDİSU",
+      title2: "Медицинские услуги на дому",
       description:
-        "Профессиональные медицинские услуги на дому: медсестринский уход, внутривенная терапия, перевязки, забор крови и уход за пациентами.",
+        "Ваше здоровье в комфорте вашего дома. Медицинские услуги на дому в Стамбуле: медсестринский уход, внутривенная терапия, перевязки, забор крови и уход за пациентами.",
       call: "Позвонить",
       whatsapp: "WhatsApp",
     },
@@ -151,3 +152,4 @@ export const translations = {
 export function getTranslations(locale: Locale) {
   return translations[locale];
 }
+
