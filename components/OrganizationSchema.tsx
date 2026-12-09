@@ -7,16 +7,13 @@ export default function OrganizationSchema() {
 
     name: "MEDİSU Evde Sağlık Hizmetleri",
 
-    alternateName: [
-      "MEDİSU",
-      "MEDISU",
-    ],
+    alternateName: ["MEDİSU", "MEDISU"],
 
     url: "https://www.medisusaglik.com/",
 
     logo: {
       "@type": "ImageObject",
-      url: "https://www.medisusaglik.com/logo.png",
+      url: "https://www.medisusaglik.com/medisu-logo-2026.png",
     },
 
     image: "https://www.medisusaglik.com/images/hero.png",
@@ -56,5 +53,4 @@ export default function OrganizationSchema() {
     />
   );
 }
-
 
