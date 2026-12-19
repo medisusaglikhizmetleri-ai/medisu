@@ -37,3 +37,22 @@ h5,
 h6 {
   font-family: var(--font-poppins);
 }
+
+.contact-bar { display: none; }
+@media (width < 48rem) {
+  body { padding-bottom: calc(76px + env(safe-area-inset-bottom)); }
+  html { scroll-padding-bottom: calc(76px + env(safe-area-inset-bottom)); }
+  .contact-bar {
+    position: fixed; inset: auto 0 0; z-index: 45;
+    display: flex; gap: 10px; background: white;
+    padding: 10px 14px calc(10px + env(safe-area-inset-bottom));
+    box-shadow: 0 -3px 20px #0f3d661a;
+  }
+  .contact-bar a {
+    flex: 1; display: flex; align-items: center; justify-content: center;
+    min-height: 50px; gap: 7px; border-radius: 14px;
+    background: #0f476f; color: white; font-weight: 700;
+  }
+  .contact-bar a + a { background: #087557; }
+}
+

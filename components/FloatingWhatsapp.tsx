@@ -11,7 +11,7 @@ export default function FloatingWhatsapp() {
         fixed
         bottom-4 right-3
         z-50
-        flex h-12 w-12
+        hidden md:flex h-12 w-12
         items-center justify-center
         rounded-full
         bg-green-500
@@ -28,3 +28,4 @@ export default function FloatingWhatsapp() {
     </a>
   );
 }
+

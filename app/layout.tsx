@@ -2,6 +2,7 @@
 import type { Metadata } from "next";
 import { Poppins, Inter } from "next/font/google";
 import { GoogleAnalytics } from "@next/third-parties/google";
+import ContactBar from "@/components/ContactBar";
 import Script from "next/script";
 
 import OrganizationSchema from "@/components/OrganizationSchema";
@@ -125,6 +126,7 @@ export default function RootLayout({
         <OrganizationSchema />
 
         {children}
+        <ContactBar />
 
         {/* GOOGLE ANALYTICS */}
         <GoogleAnalytics gaId="G-9GEWR8787Q" />
@@ -149,4 +151,5 @@ export default function RootLayout({
     </html>
   );
 }
+
 

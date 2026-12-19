@@ -1,0 +1,40 @@
+<!doctype html><html lang="tr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'"><title>MEDİSU · Arama defteri</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;max-width:880px;padding:22px 16px 56px;background:#eef5f6;color:#143550;font:16px/1.45 system-ui}header,article,.line{display:flex;align-items:center;justify-content:space-between;gap:8px}header{font-weight:800;letter-spacing:2px;color:#08796f}h1{font-size:28px;margin:18px 0 4px}h2{font-size:19px;margin:0 0 12px}p,small{font-size:14px;color:#466178}p{margin:6px 0 14px}section,form{background:white;padding:18px;border-radius:19px;margin:14px 0}#stats,form,.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}#stats{background:#123850;color:white}#stats b{font-size:28px;display:block}#stats div{font-size:14px;color:#dbf8f5}label{font-size:14px;font-weight:600;min-width:0}select,input,button{display:block;max-width:100%;min-width:0;padding:11px;border:1px solid #cadddf;border-radius:11px;background:white;color:inherit;font:16px system-ui}select,input{margin-top:5px;width:100%}button{cursor:pointer;font-weight:600}form button{background:#00766b;color:white;border:none}.all{grid-column:1/-1}article{border-top:1px solid #e0eaee;padding:12px 0}article button{font-size:14px}#alert{color:#a7331c}#sources div{margin-top:6px}.line select{width:auto}#cancel{background:#475963} @media(min-width:660px){#stats,form{grid-template-columns:repeat(4,minmax(0,1fr))}}[hidden]{display:none}
+</style>
+<header>MEDİSU <button id="export">CSV indir</button></header><h1>Arama defteri</h1>
+<p>Her gelen aramayı bir kez kaydet. Geri aradığında aynı kaydı düzenle. İsim ve telefon numarası girilmez. Kayıtlar yalnızca bu tarayıcıda kalır. Tarayıcı verilerini silmeden önce CSV indir.</p>
+<div id="alert" role="alert"></div><noscript>Dosyayı JavaScript çalıştırabilen bir tarayıcıda aç.</noscript>
+<div class="line"><strong>Arama özeti</strong><select id="range" aria-label="Dönem"><option value="14">Son 14 gün</option><option value="1">Bugün</option><option value="7">Son 7 gün</option><option value="30">Son 30 gün</option><option value="0">Tümü</option></select></div>
+<section id="stats"></section><form id="entry"><h2 class="all" id="heading">Yeni arama</h2>
+<label>Tarih<input name="day" required type="date"></label>
+<label>Kaynak<select name="source"></select></label>
+<label>İlçe<select name="district"></select></label>
+<label>Hizmet<select name="service"></select></label>
+<label class="all">Görüşme<select name="answer"></select></label>
+<label class="all">Sonuç<select name="result"></select></label>
+<button class="all" id="save">Kaydet</button><button class="all" type="button" hidden id="cancel">Vazgeç</button></form>
+<section><h2>Kaynaklara göre aramalar</h2><div id="sources"></div></section><section><h2>Kayıtlar</h2><div id="rows"></div></section>
+<script>
+const $=id=>document.getElementById(id),form=$('entry'),f=form.elements,key='medisu.calls.1';
+function day(n=0){const d=new Date();d.setDate(d.getDate()-n);return new Date(+d-d.getTimezoneOffset()*60000).toISOString().slice(0,10)}
+const options={source:'Bilinmiyor|Google Haritalar|Google Arama|Instagram|Facebook|Tavsiye|Önceki hasta|Diğer',district:'Bilinmiyor|Şişli|Kağıthane|Beşiktaş|Beyoğlu|Fatih|Sarıyer|Diğer',service:'Bilinmiyor|Hemşire|Enjeksiyon|Pansuman|Kan alma|Serum|Sonda|Bakım|Diğer',answer:'Yanıtlandı|Cevapsız|Geri arandı ve görüşüldü|Geri arandı, ulaşılamadı',result:'Beklemede|Randevu alındı|Hizmet verildi|Fiyat|Saat uymadı|Bölge dışı|Bilgi aldı|İlgisiz|Diğer'};
+for(const [k,s] of Object.entries(options))for(const x of s.split('|')) f[k].add(new Option(x,x));
+let data=[],edit=-1;
+try{data=JSON.parse(localStorage.getItem(key)||'[]');localStorage.setItem(key,JSON.stringify(data))}catch{$('alert').textContent='Kalıcı depolama kullanılamıyor. Normal tarayıcıda açın veya kapatmadan önce CSV indirin.'}
+function reset(){form.reset();f.day.max=f.day.value=day();edit=-1;$('heading').textContent='Yeni arama';$('cancel').hidden=true;$('save').textContent='Kaydet'}
+function write(){try{localStorage.setItem(key,JSON.stringify(data))}catch{$('alert').textContent='Kayıt yalnızca geçici bellekte. Kapatmadan önce CSV indir.'}draw()}
+function el(parent,tag,str){const e=document.createElement(tag);e.textContent=str;parent.append(e);return e}
+function draw(){
+const n=+$('range').value,a=data.filter(x=>!n||x.day>=day(n-1)&&x.day<=day()).reverse().sort((x,y)=>y.day.localeCompare(x.day));
+const done=a.filter(x=>x.result==='Hizmet verildi').length;
+for(const id of ['stats','rows','sources'])$(id).replaceChildren();
+for(const [title,value] of Object.entries({'Gelen arama':a.length,'Geri aranacak':a.filter(x=>x.answer==='Cevapsız').length,'Hizmet verildi':done,'Hizmet / arama':a.length?'%'+Math.round(done*100/a.length):'—'}))el(el($('stats'),'div',title),'b',value);
+if(!a.length){$('rows').textContent='Bu dönemde kayıt yok.';$('sources').textContent='İlk kayıtla birlikte burada görünecek.'}
+for(const s of new Set(a.map(x=>x.source))){let group=a.filter(x=>x.source===s);el($('sources'),'div',s+' · '+group.length+' arama · '+group.filter(x=>x.result==='Hizmet verildi').length+' hizmet')}
+for(const x of a){let row=el($('rows'),'article',''),box=el(row,'div','');el(box,'strong',x.district+' · '+x.service);el(box,'div',x.answer+' · '+x.result);el(box,'small',x.day.split('-').reverse().join('.')+' · '+x.source);let buttons=el(row,'div','');el(buttons,'button','Düzenle').onclick=()=>{edit=data.indexOf(x);for(const k in x)f[k].value=x[k];$('heading').textContent='Aramayı düzenle';$('save').textContent='Güncelle';$('cancel').hidden=false;form.scrollIntoView()};el(buttons,'button','Sil').onclick=()=>{if(confirm('Bu arama silinsin mi?')){data.splice(data.indexOf(x),1);reset();write()}}}}
+form.onsubmit=e=>{e.preventDefault();const x=Object.fromEntries(new FormData(form));if([1,3].includes(f.answer.selectedIndex)&&f.result.selectedIndex!==0){alert('Görüşme yapılmadığında sonuç Beklemede olmalı.');return}if(edit<0)data.push(x);else data[edit]=x;reset();$('range').value='0';write();window.scrollTo(0,0)};
+$('range').onchange=draw;$('cancel').onclick=reset;
+$('export').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+['Tarih;Kaynak;İlçe;Hizmet;Görüşme;Sonuç',...data.map(x=>[x.day,x.source,x.district,x.service,x.answer,x.result].join(';'))].join('\r\n')],{type:'text/csv;charset=utf-8'}));a.download='MEDISU-'+day()+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)};
+reset();draw()
+</script></html>

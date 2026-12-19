@@ -1,9 +1,11 @@
 export default function BreadcrumbSchema({
   district,
   service,
+  path,
 }: {
   district: string;
   service: string;
+  path?: string;
 }) {
   const jsonLd = {
     "@context": "https://schema.org",
@@ -14,27 +16,13 @@ export default function BreadcrumbSchema({
         "@type": "ListItem",
         position: 1,
         name: "Ana Sayfa",
-        item: "https://medisusaglik.com",
+        item: "https://www.medisusaglik.com",
       },
       {
         "@type": "ListItem",
         position: 2,
-        name: "İstanbul",
-        item: "https://medisusaglik.com/istanbul",
-      },
-      {
-        "@type": "ListItem",
-        position: 3,
-        name: district,
-        item: `https://medisusaglik.com/istanbul/${district.toLowerCase()}`,
-      },
-      {
-        "@type": "ListItem",
-        position: 4,
-        name: service,
-        item: `https://medisusaglik.com/istanbul/${district.toLowerCase()}/${service
-          .toLowerCase()
-          .replace(/\s+/g, "-")}`,
+        name: district + " " + service,
+        ...(path ? { item: "https://www.medisusaglik.com" + path } : {}),
       },
     ],
   };
@@ -48,3 +36,4 @@ export default function BreadcrumbSchema({
     />
   );
 }
+

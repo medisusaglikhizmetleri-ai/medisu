@@ -9,47 +9,47 @@ import ServiceSchema from "@/components/ServiceSchema";
 import DistrictContent from "@/components/DistrictContent";
 import RelatedServices from "@/components/RelatedServices";
 
-const districts = [
-
-  "adalar",
-  "arnavutkoy",
-  "atasehir",
-  "avcilar",
-  "bagcilar",
-  "bahcelievler",
-  "bakirkoy",
-  "basaksehir",
-  "bayrampasa",
-  "besiktas",
-  "beykoz",
-  "beylikduzu",
-  "beyoglu",
-  "buyukcekmece",
-  "catalca",
-  "cekmekoy",
-  "esenler",
-  "esenyurt",
-  "eyupsultan",
-  "fatih",
-  "gaziosmanpasa",
-  "gungoren",
-  "kadikoy",
-  "kagithane",
-  "kartal",
-  "kucukcekmece",
-  "maltepe",
-  "pendik",
-  "sancaktepe",
-  "sariyer",
-  "silivri",
-  "sisli",
-  "sultanbeyli",
-  "sultangazi",
-  "tuzla",
-  "umraniye",
-  "uskudar",
-  "zeytinburnu",
-];
+const labels: Record<string, string> = {
+  "adalar": "Adalar",
+  "arnavutkoy": "Arnavutköy",
+  "atasehir": "Ataşehir",
+  "avcilar": "Avcılar",
+  "bagcilar": "Bağcılar",
+  "bahcelievler": "Bahçelievler",
+  "bakirkoy": "Bakırköy",
+  "basaksehir": "Başakşehir",
+  "bayrampasa": "Bayrampaşa",
+  "besiktas": "Beşiktaş",
+  "beykoz": "Beykoz",
+  "beylikduzu": "Beylikdüzü",
+  "beyoglu": "Beyoğlu",
+  "buyukcekmece": "Büyükçekmece",
+  "catalca": "Çatalca",
+  "cekmekoy": "Çekmeköy",
+  "esenler": "Esenler",
+  "esenyurt": "Esenyurt",
+  "eyupsultan": "Eyüpsultan",
+  "fatih": "Fatih",
+  "gaziosmanpasa": "Gaziosmanpaşa",
+  "gungoren": "Güngören",
+  "kadikoy": "Kadıköy",
+  "kagithane": "Kağıthane",
+  "kartal": "Kartal",
+  "kucukcekmece": "Küçükçekmece",
+  "maltepe": "Maltepe",
+  "pendik": "Pendik",
+  "sancaktepe": "Sancaktepe",
+  "sariyer": "Sarıyer",
+  "silivri": "Silivri",
+  "sisli": "Şişli",
+  "sultanbeyli": "Sultanbeyli",
+  "sultangazi": "Sultangazi",
+  "tuzla": "Tuzla",
+  "umraniye": "Ümraniye",
+  "uskudar": "Üsküdar",
+  "zeytinburnu": "Zeytinburnu"
+};
+const districts = Object.keys(labels);
 export function generateStaticParams() {
   return districts.flatMap((ilce) =>
     Object.keys(services).map((hizmet) => ({
@@ -93,9 +93,7 @@ const services = {
 };
 
 function districtName(slug: string) {
-  return slug
-    .replace(/-/g, " ")
-    .replace(/\b\w/g, (c) => c.toUpperCase());
+  return labels[slug];
 }
 export async function generateMetadata({
   params,
@@ -119,10 +117,10 @@ export async function generateMetadata({
   const district = districtName(ilce);
 
   return {
-    title: `${district} ${service.title} | MEDİSU`,
+    title: `${district} ${service.title}`,
     description: `${district} bölgesinde profesyonel ${service.short.toLowerCase()} hizmeti. İstanbul genelinde uzman sağlık ekibi ile hızlı ve güvenilir evde sağlık hizmetleri.`,
     alternates: {
-      canonical: `https://medisusaglik.com/istanbul/${ilce}/${hizmet}`,
+      canonical: `https://www.medisusaglik.com/istanbul/${ilce}/${hizmet}`,
     },
   };
 }
@@ -153,11 +151,12 @@ export default async function DistrictServicePage({
         <BreadcrumbSchema
     district={district}
     service={serviceName}
+    path={`/istanbul/${ilce}/${hizmet}`}
   />
   <ServiceSchema
   name={`${district} ${service.title}`}
   description={`${district} bölgesinde profesyonel ${service.short.toLowerCase()} hizmeti. MEDİSU uzman sağlık ekibi ile güvenilir evde sağlık hizmeti sunmaktadır.`}
-  url={`https://medisusaglik.com/istanbul/${ilce}/${hizmet}`}
+  url={`https://www.medisusaglik.com/istanbul/${ilce}/${hizmet}`}
 />
 
 
@@ -172,7 +171,7 @@ export default async function DistrictServicePage({
               İstanbul / {district}
             </span>
 
-            <h1 className="mt-6 max-w-4xl text-5xl font-extrabold leading-tight text-slate-900">
+            <h1 className="mt-6 max-w-4xl text-4xl sm:text-5xl font-extrabold leading-tight text-slate-900">
               {district} {service.title}
             </h1>
 
@@ -282,7 +281,7 @@ export default async function DistrictServicePage({
         </section>
 <DistrictContent
   district={district}
-  service={service.title}
+  service={service.short}
 />
 <RelatedServices
   district={district}
@@ -297,4 +296,5 @@ export default async function DistrictServicePage({
     </>
   );
 }
+
 
