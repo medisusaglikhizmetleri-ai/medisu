@@ -1,58 +1,8 @@
 import type { MetadataRoute } from "next";
-
-const districts = [
-  "adalar",
-  "arnavutkoy",
-  "atasehir",
-  "avcilar",
-  "bagcilar",
-  "bahcelievler",
-  "bakirkoy",
-  "basaksehir",
-  "bayrampasa",
-  "besiktas",
-  "beykoz",
-  "beylikduzu",
-  "beyoglu",
-  "buyukcekmece",
-  "catalca",
-  "cekmekoy",
-  "esenler",
-  "esenyurt",
-  "eyupsultan",
-  "fatih",
-  "gaziosmanpasa",
-  "gungoren",
-  "kadikoy",
-  "kagithane",
-  "kartal",
-  "kucukcekmece",
-  "maltepe",
-  "pendik",
-  "sancaktepe",
-  "sariyer",
-  "silivri",
-  "sisli",
-  "sultanbeyli",
-  "sultangazi",
-  "sile",
-  "tuzla",
-  "umraniye",
-  "uskudar",
-  "zeytinburnu",
-];
-
-const districtServices = [
-  "evde-hemsire",
-  "evde-serum",
-  "pansuman",
-  "kan-alma",
-  "yasli-bakimi",
-  "hasta-bakimi",
-];
+import { districtSlugs, serviceSlugs } from "@/lib/istanbul";
 
 const allServices = [
-  ...districtServices,
+  ...serviceSlugs,
 
   // YENİ ANA HİZMET SAYFALARI
   "enjeksiyon",
@@ -94,8 +44,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
   });
 
   // İstanbul ilçe + hizmet sayfaları
-  districts.forEach((district) => {
-    districtServices.forEach((service) => {
+  districtSlugs.forEach((district) => {
+    serviceSlugs.forEach((service) => {
       pages.push({
         url: `${baseUrl}/istanbul/${district}/${service}`,
         lastModified: new Date(),

@@ -8,93 +8,24 @@ import BreadcrumbSchema from "@/components/BreadcrumbSchema";
 import ServiceSchema from "@/components/ServiceSchema";
 import DistrictContent from "@/components/DistrictContent";
 import RelatedServices from "@/components/RelatedServices";
+import {
+  districtNames,
+  districtServices,
+  districtSlugs,
+  isDistrict,
+  isService,
+  serviceSlugs,
+} from "@/lib/istanbul";
 
-const labels: Record<string, string> = {
-  "adalar": "Adalar",
-  "arnavutkoy": "Arnavutköy",
-  "atasehir": "Ataşehir",
-  "avcilar": "Avcılar",
-  "bagcilar": "Bağcılar",
-  "bahcelievler": "Bahçelievler",
-  "bakirkoy": "Bakırköy",
-  "basaksehir": "Başakşehir",
-  "bayrampasa": "Bayrampaşa",
-  "besiktas": "Beşiktaş",
-  "beykoz": "Beykoz",
-  "beylikduzu": "Beylikdüzü",
-  "beyoglu": "Beyoğlu",
-  "buyukcekmece": "Büyükçekmece",
-  "catalca": "Çatalca",
-  "cekmekoy": "Çekmeköy",
-  "esenler": "Esenler",
-  "esenyurt": "Esenyurt",
-  "eyupsultan": "Eyüpsultan",
-  "fatih": "Fatih",
-  "gaziosmanpasa": "Gaziosmanpaşa",
-  "gungoren": "Güngören",
-  "kadikoy": "Kadıköy",
-  "kagithane": "Kağıthane",
-  "kartal": "Kartal",
-  "kucukcekmece": "Küçükçekmece",
-  "maltepe": "Maltepe",
-  "pendik": "Pendik",
-  "sancaktepe": "Sancaktepe",
-  "sariyer": "Sarıyer",
-  "silivri": "Silivri",
-  "sisli": "Şişli",
-  "sultanbeyli": "Sultanbeyli",
-  "sultangazi": "Sultangazi",
-  "tuzla": "Tuzla",
-  "umraniye": "Ümraniye",
-  "uskudar": "Üsküdar",
-  "zeytinburnu": "Zeytinburnu"
-};
-const districts = Object.keys(labels);
+// Only serve the city/service combinations listed in the sitemap.
+export const dynamicParams = false;
+
 export function generateStaticParams() {
-  return districts.flatMap((ilce) =>
-    Object.keys(services).map((hizmet) => ({
-      ilce,
-      hizmet,
-    }))
+  return districtSlugs.flatMap((ilce) =>
+    serviceSlugs.map((hizmet) => ({ ilce, hizmet }))
   );
 }
 
-
-const services = {
-  "evde-hemsire": {
-    title: "Evde Hemşire Hizmeti",
-    short: "Evde Hemşire",
-  },
-
-  "evde-serum": {
-    title: "Evde Serum Hizmeti",
-    short: "Evde Serum",
-  },
-
-  pansuman: {
-    title: "Pansuman Hizmeti",
-    short: "Pansuman",
-  },
-
-  "kan-alma": {
-    title: "Evde Kan Alma",
-    short: "Kan Alma",
-  },
-
-  "yasli-bakimi": {
-    title: "Yaşlı Bakımı",
-    short: "Yaşlı Bakımı",
-  },
-
-  "hasta-bakimi": {
-    title: "Hasta Bakımı",
-    short: "Hasta Bakımı",
-  },
-};
-
-function districtName(slug: string) {
-  return labels[slug];
-}
 export async function generateMetadata({
   params,
 }: {
@@ -102,19 +33,14 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { ilce, hizmet } = await params;
 
-  if (
-    !districts.includes(ilce) ||
-    !(hizmet in services)
-  ) {
+  if (!isDistrict(ilce) || !isService(hizmet)) {
     return {
       title: "Sayfa Bulunamadı",
     };
   }
 
-  const service =
-    services[hizmet as keyof typeof services];
-
-  const district = districtName(ilce);
+  const service = districtServices[hizmet];
+  const district = districtNames[ilce];
 
   return {
     title: `${district} ${service.title}`,
@@ -132,33 +58,26 @@ export default async function DistrictServicePage({
 }) {
   const { ilce, hizmet } = await params;
 
-  if (
-    !districts.includes(ilce) ||
-    !(hizmet in services)
-  ) {
+  if (!isDistrict(ilce) || !isService(hizmet)) {
     notFound();
   }
 
-  const district = districtName(ilce);
+  const district = districtNames[ilce];
+  const service = districtServices[hizmet];
 
-  const service =
-    services[hizmet as keyof typeof services];
-    const serviceName = service.title;
-
-      return (
+  return (
     <>
       <Header />
-        <BreadcrumbSchema
-    district={district}
-    service={serviceName}
-    path={`/istanbul/${ilce}/${hizmet}`}
-  />
-  <ServiceSchema
-  name={`${district} ${service.title}`}
-  description={`${district} bölgesinde profesyonel ${service.short.toLowerCase()} hizmeti. MEDİSU uzman sağlık ekibi ile güvenilir evde sağlık hizmeti sunmaktadır.`}
-  url={`https://www.medisusaglik.com/istanbul/${ilce}/${hizmet}`}
-/>
-
+      <BreadcrumbSchema
+        district={district}
+        service={service.title}
+        path={`/istanbul/${ilce}/${hizmet}`}
+      />
+      <ServiceSchema
+        name={`${district} ${service.title}`}
+        description={`${district} bölgesinde profesyonel ${service.short.toLowerCase()} hizmeti. MEDİSU uzman sağlık ekibi ile güvenilir evde sağlık hizmeti sunmaktadır.`}
+        url={`https://www.medisusaglik.com/istanbul/${ilce}/${hizmet}`}
+      />
 
       <main className="bg-white">
         <HomeLink />
@@ -279,16 +198,8 @@ export default async function DistrictServicePage({
           </div>
 
         </section>
-<DistrictContent
-  district={district}
-  service={service.short}
-/>
-<RelatedServices
-  district={district}
-  current={hizmet}
-/>
-
-
+        <DistrictContent district={district} service={service.short} />
+        <RelatedServices districtSlug={ilce} current={hizmet} />
       </main>
 
       <Footer />
@@ -296,5 +207,3 @@ export default async function DistrictServicePage({
     </>
   );
 }
-
-

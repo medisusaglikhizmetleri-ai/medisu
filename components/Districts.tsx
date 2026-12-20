@@ -9,49 +9,8 @@ import {
   Navigation,
 } from "lucide-react";
 
+import { districtNames, districtSlugs } from "@/lib/istanbul";
 import type { Locale } from "@/lib/translations";
-
-const districts = [
-  "Adalar",
-  "Arnavutköy",
-  "Ataşehir",
-  "Avcılar",
-  "Bağcılar",
-  "Bahçelievler",
-  "Bakırköy",
-  "Başakşehir",
-  "Bayrampaşa",
-  "Beşiktaş",
-  "Beykoz",
-  "Beylikdüzü",
-  "Beyoğlu",
-  "Büyükçekmece",
-  "Çatalca",
-  "Çekmeköy",
-  "Esenler",
-  "Esenyurt",
-  "Eyüpsultan",
-  "Fatih",
-  "Gaziosmanpaşa",
-  "Güngören",
-  "Kadıköy",
-  "Kağıthane",
-  "Kartal",
-  "Küçükçekmece",
-  "Maltepe",
-  "Pendik",
-  "Sancaktepe",
-  "Sarıyer",
-  "Silivri",
-  "Sultanbeyli",
-  "Sultangazi",
-  "Şile",
-  "Şişli",
-  "Tuzla",
-  "Ümraniye",
-  "Üsküdar",
-  "Zeytinburnu",
-];
 
 const districtContent = {
   tr: {
@@ -111,18 +70,6 @@ const districtContent = {
   },
 } as const;
 
-function slugifyDistrict(name: string) {
-  return name
-    .toLocaleLowerCase("tr-TR")
-    .replaceAll("ı", "i")
-    .replaceAll("ğ", "g")
-    .replaceAll("ü", "u")
-    .replaceAll("ş", "s")
-    .replaceAll("ö", "o")
-    .replaceAll("ç", "c")
-    .replaceAll(" ", "-");
-}
-
 export default function Districts() {
   const pathname = usePathname();
 
@@ -180,8 +127,8 @@ export default function Districts() {
 
         {/* İLÇELER */}
         <div className="grid grid-cols-3 gap-2 sm:grid-cols-4 sm:gap-2.5 md:grid-cols-5 lg:grid-cols-6">
-          {districts.map((district, index) => {
-            const slug = slugifyDistrict(district);
+          {districtSlugs.map((slug, index) => {
+            const district = districtNames[slug];
 
             return (
               <motion.div
