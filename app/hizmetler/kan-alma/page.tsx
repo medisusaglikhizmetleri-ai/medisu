@@ -1,4 +1,5 @@
 import HomeLink from "@/components/HomeLink";
+import PriorityServiceAreas from "@/components/PriorityServiceAreas";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -71,12 +72,14 @@ export default function EvdeKanAlmaPage() {
           </h2>
 
           <p className="mt-4 leading-8 text-slate-600">
-            MEDİSU, ekip ve hizmet uygunluğu doğrultusunda İstanbul'un
+            MEDİSU, ekip ve hizmet uygunluğu doğrultusunda İstanbul&apos;un
             farklı bölgelerinde evde kan alma hizmeti planlamaktadır.
             Hizmet kapsamı, uygunluk ve randevu bilgisi için ekibimizle
             iletişime geçebilirsiniz.
           </p>
         </div>
+
+        <PriorityServiceAreas service="kan-alma" />
 
         <div className="mt-12 flex flex-col gap-3 sm:flex-row">
           <a

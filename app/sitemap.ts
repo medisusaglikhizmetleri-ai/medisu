@@ -27,9 +27,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const pages: MetadataRoute.Sitemap = [
     {
       url: baseUrl,
-      lastModified: new Date(),
-      changeFrequency: "daily",
-      priority: 1,
     },
   ];
 
@@ -37,9 +34,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
   allServices.forEach((service) => {
     pages.push({
       url: `${baseUrl}/hizmetler/${service}`,
-      lastModified: new Date(),
-      changeFrequency: "weekly",
-      priority: 0.9,
     });
   });
 
@@ -48,9 +42,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     serviceSlugs.forEach((service) => {
       pages.push({
         url: `${baseUrl}/istanbul/${district}/${service}`,
-        lastModified: new Date(),
-        changeFrequency: "weekly",
-        priority: 0.8,
       });
     });
   });

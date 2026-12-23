@@ -1,4 +1,5 @@
 import HomeLink from "@/components/HomeLink";
+import PriorityServiceAreas from "@/components/PriorityServiceAreas";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -81,6 +82,8 @@ export default function EvdeHemsirePage() {
             geçebilirsiniz.
           </p>
         </div>
+
+        <PriorityServiceAreas service="evde-hemsire" />
 
         <div className="mt-12 flex flex-col gap-3 sm:flex-row">
           <a
