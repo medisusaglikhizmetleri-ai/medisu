@@ -6,6 +6,7 @@ import Hero from "@/components/Hero";
 import Stats from "@/components/Stats";
 import Services from "@/components/Services";
 import HowItWorks from "@/components/HowItWorks";
+import Gallery from "@/components/Gallery";
 import About from "@/components/About";
 import Testimonials from "@/components/Testimonials";
 import Districts from "@/components/Districts";
@@ -76,6 +77,7 @@ export default function Home() {
         <Stats />
         <Services />
         <HowItWorks />
+        <Gallery />
         <About />
         <Testimonials />
         <Districts />
