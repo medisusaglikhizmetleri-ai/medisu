@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import Image from "next/image";
 import { useRef, useState } from "react";
 
@@ -44,6 +45,12 @@ export default function Gallery() {
             </button>
           ))}
         </div>
+        {filter !== 2 && (
+          <nav aria-label="Fotoğraflarla ilgili hizmetler" className="mt-5 flex flex-wrap gap-x-6 gap-y-2 text-sm font-semibold text-teal-800">
+            <Link className="underline underline-offset-4" href="/istanbul/sisli/evde-serum">Şişli evde serum hizmeti</Link>
+            <Link className="underline underline-offset-4" href="/istanbul/kagithane/evde-serum">Kağıthane evde serum hizmeti</Link>
+          </nav>
+        )}
       </div>
       <dialog ref={dialog} aria-label={active?.title} onClose={() => setActive(null)}
         onClick={event => { if (event.target === event.currentTarget) dialog.current?.close(); }}
