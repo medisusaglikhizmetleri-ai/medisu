@@ -11,7 +11,7 @@ export default function ServiceSchema({
     "@context": "https://schema.org",
     "@type": "MedicalBusiness",
     name: "MEDİSU Evde Sağlık Hizmetleri",
-    url: "https://medisusaglik.com",
+    url: "https://www.medisusaglik.com",
     telephone: "+905428939646",
     areaServed: "İstanbul",
     medicalSpecialty: "HomeCare",

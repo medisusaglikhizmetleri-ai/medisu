@@ -39,12 +39,12 @@ export async function generateMetadata({
     description: post.description,
     keywords: post.keywords,
     alternates: {
-      canonical: `https://medisusaglik.com/blog/${post.slug}`,
+      canonical: `https://www.medisusaglik.com/blog/${post.slug}`,
     },
     openGraph: {
       title: post.title,
       description: post.description,
-      url: `https://medisusaglik.com/blog/${post.slug}`,
+      url: `https://www.medisusaglik.com/blog/${post.slug}`,
       type: "article",
       images: [
         {
@@ -83,7 +83,7 @@ export default async function BlogDetail({
       <ArticleSchema
         title={post.title}
         description={post.description}
-        url={`https://medisusaglik.com/blog/${post.slug}`}
+        url={`https://www.medisusaglik.com/blog/${post.slug}`}
         publishedAt={post.publishedAt}
       />
 

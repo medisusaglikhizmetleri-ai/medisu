@@ -25,7 +25,7 @@ export default function ArticleSchema({
       name: "MEDİSU",
       logo: {
         "@type": "ImageObject",
-        url: "https://medisusaglik.com/logo.png",
+        url: "https://www.medisusaglik.com/medisu-logo-2026.png",
       },
     },
     mainEntityOfPage: url,
