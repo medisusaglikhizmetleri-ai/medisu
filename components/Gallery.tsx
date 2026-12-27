@@ -5,7 +5,8 @@ import Image from "next/image";
 import { useRef, useState } from "react";
 
 const items = [
-  { id: "istanbul-iletisim", title: "İstanbul • İletişim", alt: "İstanbul Boğazı ve vapur manzaralı MEDİSU iletişim kartı, 0542 893 96 46", video: false },
+  { id: "evde-serum-uygulamasi", title: "Evde serum uygulaması", alt: "Serum askısı ve torbası bulunan MEDİSU İstanbul evde serum görseli, 0542 893 96 46", video: false, width: 1122, height: 1402 },
+  { id: "istanbul-iletisim", title: "İstanbul • İletişim", alt: "İstanbul Boğazı ve vapur manzaralı MEDİSU iletişim kartı, 0542 893 96 46", video: false, width: 1080, height: 1350 },
   { id: "sisli", title: "Şişli • Otelde serum", alt: "Serum torbasının yakından görünümü", video: false },
   { id: "kagithane", title: "Kağıthane • Evde serum", alt: "Evde serum askısı ve malzeme çantası", video: false },
   { id: "kan-alma", title: "Evde kan alma", alt: "", video: true },
@@ -39,7 +40,7 @@ export default function Gallery() {
             <button key={item.id} type="button" className="cursor-pointer overflow-hidden rounded-2xl bg-white text-left shadow-md transition-shadow hover:shadow-xl"
               onClick={() => { setActive(item); dialog.current?.showModal(); }}>
               <span className="relative block aspect-[3/4]">
-                <Image unoptimized fill src={`/galeri/${item.id}.webp`} alt={item.alt} className={item.id === "istanbul-iletisim" ? "bg-[#082a49] object-contain" : "object-cover object-[center_27%]"} />
+                <Image unoptimized fill src={`/galeri/${item.id}.webp`} alt={item.alt} className={item.width ? "bg-[#082a49] object-contain" : "object-cover object-[center_27%]"} />
                 {item.video && <span className="absolute bottom-2 left-2 rounded-full bg-slate-950/85 px-3 py-2 text-xs text-white">▶ İzle</span>}
               </span>
               <span className="block px-2 py-4 text-sm font-semibold sm:px-4 sm:text-base">{item.title}</span>
@@ -60,7 +61,7 @@ export default function Gallery() {
         <button type="button" aria-label="Kapat" className="absolute right-2 top-2 z-10 size-11 cursor-pointer rounded-full bg-slate-950/80 text-2xl text-white" onClick={() => dialog.current?.close()}>×</button>
         {active && (active.video
           ? <video src={`/galeri/${active.id}.mp4`} controls playsInline autoPlay className="max-h-[85dvh] max-w-[92vw]" />
-          : <Image unoptimized width={active.id === "istanbul-iletisim" ? 1080 : 820} height={active.id === "istanbul-iletisim" ? 1350 : 1093} src={`/galeri/${active.id}.webp`} alt={active.alt} className="h-auto max-h-[85dvh] w-auto max-w-[92vw]" />)}
+          : <Image unoptimized width={active.width ?? 820} height={active.height ?? 1093} src={`/galeri/${active.id}.webp`} alt={active.alt} className="h-auto max-h-[85dvh] w-auto max-w-[92vw]" />)}
       </dialog>
     </section>
   );
