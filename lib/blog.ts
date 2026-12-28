@@ -1,5 +1,8 @@
+import type { DistrictService } from "./istanbul";
+
 export type BlogPost = {
   slug: string;
+  districtService?: DistrictService;
   title: string;
   description: string;
   keywords: string[];
@@ -12,6 +15,7 @@ export type BlogPost = {
 export const blogPosts: BlogPost[] = [
   {
     slug: "evde-hemsire-hizmeti-nedir",
+    districtService: "evde-hemsire",
 
     title: "Evde Hemşire Hizmeti Nedir? İstanbul Evde Hemşire Rehberi",
 
@@ -56,6 +60,7 @@ Tüm uygulamalar steril ekipmanlarla ve uzman sağlık personeli tarafından ger
 
   {
     slug: "evde-serum-ne-zaman-gerekir",
+    districtService: "evde-serum",
 
     title: "Evde Serum Ne Zaman Gerekir?",
 

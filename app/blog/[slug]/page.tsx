@@ -7,6 +7,7 @@ import {
   MessageCircle,
 } from "lucide-react";
 
+import PriorityServiceAreas from "@/components/PriorityServiceAreas";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import FloatingWhatsapp from "@/components/FloatingWhatsapp";
@@ -107,6 +108,10 @@ export default async function BlogDetail({
         <article className="prose prose-slate mt-10 max-w-none whitespace-pre-line text-lg leading-9">
           {post.content}
         </article>
+
+        {post.districtService && (
+          <PriorityServiceAreas service={post.districtService} />
+        )}
 
       </main>
 
