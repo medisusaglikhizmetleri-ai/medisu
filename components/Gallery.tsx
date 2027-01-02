@@ -5,6 +5,7 @@ import Image from "next/image";
 import { useRef, useState } from "react";
 
 const items = [
+  { id: "evde-hemsirelik", title: "Evde hemşirelik", alt: "İstanbul manzaralı evde hemşire çantası ve stetoskop, MEDİSU Evde Hemşirelik 0542 893 96 46", video: false, width: 1254, height: 1254 },
   { id: "ferikoy", title: "Feriköy • Evde hemşirelik", alt: "Şişli Feriköy’de evde hemşirelik için serum askısı ve MEDİSU iletişim bilgileri, 0542 893 96 46", video: false, width: 1080, height: 1350 },
   { id: "evde-serum-uygulamasi", title: "Evde serum uygulaması", alt: "Serum askısı ve torbası bulunan MEDİSU İstanbul evde serum görseli, 0542 893 96 46", video: false, width: 1122, height: 1402 },
   { id: "istanbul-iletisim", title: "İstanbul • İletişim", alt: "İstanbul Boğazı ve vapur manzaralı MEDİSU iletişim kartı, 0542 893 96 46", video: false, width: 1080, height: 1350 },
